@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>彭羚 | 个人商业作品集</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+    <!-- Swiper JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-section {
+            position: relative;
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.8) 0%, rgba(15, 23, 42, 0.4) 50%, rgba(15, 23, 42, 0) 100%), 
+                              url('https://raw.githubusercontent.com/pelinpl/images/refs/heads/main/hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            min-height: 100vh;
+        }
+
+        .gradient-text-light {
+            background: linear-gradient(to right, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* 教育背景背景布局 */
+        .edu-bg-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: row;
+            z-index: 0;
+        }
+
+        .edu-bg-column {
+            flex: 1;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        @media (max-width: 768px) {
+            .edu-bg-container {
+                flex-direction: column;
+            }
+        }
+
+        .edu-global-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            z-index: 1;
+        }
+
+        .glass-edu-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 28px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .glass-edu-card:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-8px);
+            border-color: rgba(43, 107, 243, 0.6);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-modal-container {
+            display: none !important;
+        }
+        
+        .standard-card {
+            width: 100%;
+            height: 100%;
+            border-radius: 24px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .swiper-container {
+            width: 100%;
+            max-width: 450px;
+            aspect-ratio: 4 / 5;
+            margin: auto;
+        }
+
+        @media (min-width: 768px) {
+            .swiper-container {
+                max-width: 800px;
+                aspect-ratio: 16 / 10;
+            }
+        }
+
+        .result-image-box {
+            width: 100%;
+            height: 100%;
+            background-color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .contact-tech-bg {
+            background-color: #050a18;
+            background-image: radial-gradient(circle at top right, rgba(29, 78, 216, 0.15), transparent),
+                              radial-gradient(circle at bottom left, rgba(88, 28, 135, 0.1), transparent);
+        }
+
+        /* 洞察板块卡片微调 */
+        .insight-card {
+            transition: all 0.3s ease;
+            border: 1px solid #f1f5f9;
+        }
+        .insight-card:hover {
+            border-color: #e2e8f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 selection:bg-blue-100">
+
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 w-full z-40 transition-all duration-300 py-5">
+        <div class="max-w-6xl mx-auto px-6 flex justify-between items-center">
+            <div class="text-xl font-bold tracking-tight cursor-pointer text-white" onclick="scrollToId('hero')">
+                彭羚<span class="text-blue-400">.</span>
+            </div>
+            <div class="hidden md:flex space-x-8 text-sm font-medium text-slate-200">
+                <a href="#about" class="hover:text-white transition-colors">关于我</a>
+                <a href="#education" class="hover:text-white transition-colors">教育经历</a>
+                <a href="#skills" class="hover:text-white transition-colors">专业技能</a>
+                <a href="#projects" class="hover:text-white transition-colors">项目作品</a>
+                <a href="#experience" class="hover:text-white transition-colors">工作经历</a>
+            </div>
+            <button onclick="scrollToId('contact')" class="px-5 py-2 text-sm font-medium text-slate-900 bg-white rounded-full hover:bg-slate-100 transition-all shadow-lg">
+                联系我
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. Hero 首页区 -->
+    <section id="hero" class="hero-section flex items-center">
+        <div class="max-w-6xl mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center w-full">
+            <div class="max-w-3xl space-y-8 reveal active">
+                <div>
+                    <div class="inline-flex items-center px-3 py-1 rounded-full bg-blue-500/20 text-blue-200 text-sm font-medium mb-4 border border-blue-400/30 backdrop-blur-md">
+                        <span class="flex w-2 h-2 rounded-full bg-blue-400 mr-2 animate-pulse"></span>
+                        正在寻找 2026 届商业分析/产品岗位
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold tracking-tight text-white mb-6 leading-tight">
+                        Hi，我是 <span class="gradient-text-light">彭羚</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl text-slate-200 font-light max-w-2xl" id="hero-title">数据驱动的商业分析与数字营销候选人</p>
+                </div>
+                
+                <div class="flex flex-wrap gap-2" id="hero-tags"></div>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="scrollToId('projects')" class="flex items-center justify-center px-8 py-4 bg-blue-600 text-white font-semibold rounded-xl hover:bg-blue-500 transition-all shadow-xl shadow-blue-600/20 group">
+                        查看精选项目 <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <button class="flex items-center justify-center px-8 py-4 bg-white/10 text-white font-semibold rounded-xl border border-white/20 backdrop-blur-md hover:bg-white/20 transition-all shadow-sm">
+                        <i data-lucide="download" class="w-4 h-4 mr-2"></i> 下载完整简历
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. About Me 区 -->
+    <section id="about" class="py-24 bg-white">
+        <div class="max-w-4xl mx-auto px-6 reveal">
+            <h2 class="text-3xl font-bold mb-10 text-center text-slate-900">About Me</h2>
+            <div class="bg-slate-50 border border-slate-100 rounded-3xl p-8 md:p-12 shadow-sm space-y-6" id="about-content"></div>
+        </div>
+    </section>
+
+    <!-- 3. Education 教育背景区 -->
+    <section id="education" class="relative pt-32 pb-16 overflow-hidden bg-slate-950 text-white flex flex-col justify-between">
+        <div class="edu-bg-container">
+            <div class="edu-bg-column" style="background-image: url('https://raw.githubusercontent.com/pelinpl/images/refs/heads/main/winball.jpg');"></div>
+            <div class="edu-bg-column" style="background-image: url('https://raw.githubusercontent.com/pelinpl/images/refs/heads/main/bip3.jpg');"></div>
+            <div class="edu-bg-column" style="background-image: url('https://raw.githubusercontent.com/pelinpl/images/refs/heads/main/Netherlands.jpg');"></div>
+        </div>
+        <div class="edu-global-overlay"></div>
+
+        <div class="max-w-6xl mx-auto px-6 relative z-10 reveal">
+            <div class="text-center">
+                <h2 class="text-4xl md:text-5xl font-extrabold mb-4 tracking-tight drop-shadow-xl text-white">华威大学硕士</h2>
+                <p class="text-blue-400 font-bold tracking-[0.2em] uppercase text-sm">Master of Science, University of Warwick</p>
+                <div class="w-16 h-1 bg-[#2B6BF3] mx-auto mt-6 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-24">
+                <div class="glass-edu-card p-12 flex flex-col items-center justify-center text-center">
+                    <h3 class="text-xl font-bold mb-4 text-white">国际商务</h3>
+                    <p class="text-blue-300 text-xs font-mono mb-6">International Business</p>
+                    <p class="text-slate-200 text-sm leading-relaxed">系统学习国际商务战略、全球人力资源管理，掌握复杂环境下的企业运营逻辑。</p>
+                </div>
+                <div class="glass-edu-card p-12 flex flex-col items-center justify-center text-center">
+                    <h3 class="text-xl font-bold mb-4 text-white">战略营销洞察</h3>
+                    <p class="text-blue-300 text-xs font-mono mb-6">Strategic Marketing</p>
+                    <p class="text-slate-200 text-sm leading-relaxed">深耕国际营销与战略分析实践，培养从市场数据中挖掘商业增长点的敏锐度。</p>
+                </div>
+                <div class="glass-edu-card p-12 flex flex-col items-center justify-center text-center">
+                    <h3 class="text-xl font-bold mb-4 text-white">全球足迹与跨文化沟通</h3>
+                    <p class="text-blue-300 text-xs font-mono mb-6">Global Footprint</p>
+                    <p class="text-slate-200 text-sm leading-relaxed">立足于华威商学院的国际化平台，建立全球化视野，精进跨语言、跨背景的协作能力。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Skills 能力区 -->
+    <section id="skills" class="py-24 bg-slate-50">
+        <div class="max-w-6xl mx-auto px-6 reveal">
+            <div class="mb-16 text-center">
+                <h2 class="text-3xl font-bold mb-4">Core Skills</h2>
+                <div class="h-1.5 w-16 bg-[#2B6BF3] mx-auto rounded-full mb-6"></div>
+                <p class="text-slate-500 max-w-lg mx-auto">专业技能与工具栈，构建扎实的执行力壁垒。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8" id="skills-grid"></div>
+        </div>
+    </section>
+
+    <!-- 5. Projects 项目区 -->
+    <section id="projects" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 reveal">
+            <div class="mb-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <h2 class="text-3xl font-bold mb-4 text-slate-900">Featured Projects</h2>
+                    <p class="text-slate-500">从数据洞察到商业落地，精选实战案例。</p>
+                </div>
+                <div class="hidden md:block text-slate-200 font-mono text-5xl">01</div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8" id="projects-grid"></div>
+        </div>
+    </section>
+
+    <!-- 6. Experience 经历 -->
+    <section id="experience" class="py-24 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-6 reveal">
+            <h2 class="text-3xl font-bold mb-16 text-center text-slate-900">Work & Experience</h2>
+            <div class="space-y-12 relative before:absolute before:inset-0 before:ml-5 md:before:mx-auto before:h-full before:w-0.5 before:bg-slate-200" id="experience-list"></div>
+        </div>
+    </section>
+
+    <!-- 思考与洞察 -->
+    <section id="insights" class="py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-6 reveal">
+            <div class="flex justify-between items-end mb-12">
+                <h2 class="text-3xl font-bold text-slate-900">思考与洞察</h2>
+                <a href="#" class="text-sm font-medium text-slate-400 hover:text-slate-600 flex items-center transition-colors">
+                    查看全部文章 <i data-lucide="external-link" class="w-4 h-4 ml-1"></i>
+                </a>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="insights-grid">
+                <!-- 文章 1 -->
+                <div class="insight-card bg-white p-10 rounded-[2rem] flex flex-col">
+                    <span class="text-slate-300 font-mono text-xs mb-4">2024.11.02</span>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">AI 驱动下的数据决策与业务重塑</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">探讨大模型技术如何从辅助决策演进至自动化行动，以及在实际商业场景中的落地路径。</p>
+                </div>
+                <!-- 文章 2 -->
+                <div class="insight-card bg-white p-10 rounded-[2rem] flex flex-col">
+                    <span class="text-slate-300 font-mono text-xs mb-4">2024.10.15</span>
+                    <h3 class="text-xl font-bold text-slate-900 mb-4">从私域到全域：构建高留存运营体系</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-6">复盘多个校园案例，总结 AARRR 模型打法，分析如何通过精细化触达提升用户终身价值。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Contact 联系板块 -->
+    <section id="contact" class="py-24 contact-tech-bg text-white relative overflow-hidden">
+        <div class="max-w-4xl mx-auto px-6 relative z-10 text-center reveal">
+            <h2 class="text-4xl md:text-5xl font-extrabold mb-8 tracking-tight">Let's Connect</h2>
+            <p class="text-slate-400 mb-16 max-w-xl mx-auto text-lg font-light leading-relaxed">随时期待与您交流新的商业机会、数据见解或产品想法。</p>
+            <div id="contact-info" class="flex flex-col md:flex-row justify-center items-center gap-8 mb-16"></div>
+            <div class="flex items-center justify-center">
+                <button class="flex items-center px-10 py-5 bg-white text-[#050a18] font-bold rounded-2xl hover:bg-slate-100 transition-all shadow-2xl shadow-blue-900/40 group">
+                    <i data-lucide="download" class="w-5 h-5 mr-3 group-hover:translate-y-1 transition-transform"></i> 下载 PDF 完整简历
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-12 bg-[#030711] text-center text-xs text-slate-600 border-t border-white/5">
+        <div class="max-w-6xl mx-auto px-6">
+            <p>© <span id="year"></span> 彭羚. Crafted with Product Thinking & Visual Design.</p>
+        </div>
+    </footer>
+
+    <!-- 项目详情模态框 -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-slate-950/98 backdrop-blur-3xl project-modal-container overflow-hidden" style="display: none !important;">
+        <button onclick="closeModal()" class="absolute top-6 right-6 p-4 bg-white/5 hover:bg-white/10 rounded-full text-white transition-all z-[60]">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <div class="swiper-container">
+            <div id="modal-slides-wrapper" class="swiper-wrapper"></div>
+        </div>
+        <div class="mt-12 flex flex-col items-center gap-6 z-10">
+            <div class="swiper-pagination"></div>
+            <div class="flex items-center gap-3 text-white/30 text-[10px] font-bold tracking-[0.2em] uppercase bg-white/5 px-4 py-2 rounded-full border border-white/5">
+                <i data-lucide="mouse-pointer-2" class="w-3 h-3"></i>
+                左右滑动浏览项目详情与成果
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const DATA = {
+            personal: {
+                name: "彭羚",
+                title: "数据驱动的商业分析与数字营销候选人",
+                tags: ["商业分析", "用户洞察", "数据分析", "数字营销", "产品思维"],
+                email: "pengling2024uk@163.com",
+                phone: "15377614239",
+                about: [
+                    "关注用户行为与商业增长，致力于通过结构化思维拆解复杂业务问题。",
+                    "擅长用数据支持商业决策，具备从数据清洗、建模分析到策略落地的全链路能力。",
+                    "拥有跨文化沟通与跨团队协作经验，能在快节奏环境中驱动项目从 0 到 1 落地。"
+                ]
+            },
+            skills: [
+                { category: "商业分析", icon: "bar-chart-2", items: ["市场规模测算", "竞品分析", "商业模式拆解", "行业研究报告"] },
+                { category: "数据分析", icon: "pie-chart", items: ["Excel/SQL进阶", "R语言建模", "时间序列预测", "数据可视化"] },
+                { category: "营销策略", icon: "target", items: ["内容营销矩阵", "私域流量运营", "品牌心智建设", "多渠道分发"] },
+                { category: "产品思维", icon: "lightbulb", items: ["MVP敏捷验证", "平台生态思维", "用户体验旅程", "需求优先级梳理"] }
+            ],
+            projects: [
+                {
+                    id: 1,
+                    title: "Google Trends 宏观失业预测模型",
+                    tags: ["数据分析", "时间序列"],
+                    summary: "检验 Google 搜索行为是否能够在时间上领先并解释美国失业申领波动，并评估其在实时劳动力市场监测中的应用价值。",
+                    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800&h=400",
+                    background: "官方失业申领数据存在统计与发布滞后，而搜索行为可能提前反映个体就业焦虑与信息需求，为劳动力市场变化提供潜在领先信号。",
+                    role: "多源周度数据获取与清洗、时间序列对齐、交叉相关分析、滞后回归建模、模型诊断与可视化表达。",
+                    value: "探索数字行为数据在宏观经济 nowcasting 中的作用",
+                    placeholders: [
+                        { 
+                            title: "搜索指数趋势图", 
+                            desc: "展示核心关键词与就业率的强相关性", 
+                            icon: "trending-up",
+                            imageUrl: "https://raw.githubusercontent.com/pelinpl/images/refs/heads/main/timecomparison.png" 
+                        },
+                        { 
+                            title: "预测分析看板", 
+                            desc: "模型输出的月度就业预警报告", 
+                            icon: "layout" 
+                        }
+                    ]
+                },
+                {
+                    id: 2,
+                    title: "PureFit+ 数字化健康产品方案",
+                    tags: ["产品战略", "商业模式"],
+                    summary: "针对 Z 世代健康焦虑痛点，设计的一套软硬件结合的数字化健康管理方案。",
+                    image: "https://images.unsplash.com/photo-1526628953301-3e589a6a8b74?auto=format&fit=crop&q=80&w=800&h=400",
+                    background: "解决现代都市青年在健康管理中面临的数据碎片化与缺乏社交激励的问题。",
+                    role: "产品负责人：主导用户调研、功能矩阵定义及商业变现路径规划。",
+                    value: "产出完整商业计划书，并在内部路演获得高分评价。",
+                    placeholders: [
+                        { title: "用户旅程地图", desc: "用户在产品生态中的核心触点分析", icon: "map" },
+                        { title: "App 原型设计", desc: "核心运动激励模块交互逻辑展示", icon: "smartphone" }
+                    ]
+                },
+                {
+                    id: 3,
+                    title: "吉百利 Champion’s Choice 品牌营销",
+                    tags: ["数字营销", "品牌重塑"],
+                    summary: "为吉百利设计的整合数字营销战役，提升品牌在年轻体育圈层中的声量。",
+                    image: "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&q=80&w=800&h=400",
+                    background: "品牌需打破“传统节日零食”刻板印象，在日常体育运动场景中建立消费连接。",
+                    role: "营销策划：负责全渠道传播策略、KOL 矩阵筛选及社交互动玩法设计。",
+                    value: "品牌社交媒体讨论热度提升 40%，年轻群体转化率显著提高。",
+                    placeholders: [
+                        { title: "传播策略概览", desc: "多维联动的全渠道媒介投放矩阵图", icon: "layers" },
+                        { title: "品牌传播海报", desc: "品牌与体育运动场景的视觉融合设计", icon: "image" }
+                    ]
+                }
+            ],
+            experiences: [
+                { company: "华威商学院", role: "商业战略与市场模拟项目核心成员", date: "2025.06", desc: ["制定战略路线图，平衡财务与能源转型。","数据驱动动态定价，实现企业增加值提升 170%。","在 89 支队伍中斩获第 14 名。"] },
+                { company: "中国建材科学研究总院", role: "科技部国际合作实习生", date: "2024.06 - 2024.09", desc: ["输出海外市场分析报告，编制 3 期行业洞察简报（月均阅读量 800+）。","组织 30+ 线上跨国会议，负责协议审核与进度跟踪。"] },
+                { company: "SET校园营销大赛", role: "营销负责人 (自热火锅)", date: "2020.04", desc: ["从 0 到 1 校园创业，月销售额 5000+ 元。","制定多平台传播策略，吸纳 215 人私域社群。"] }
+            ]
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBase();
+            setupAnimations();
+            setupScrollEffects();
+            document.getElementById('year').innerText = new Date().getFullYear();
+        });
+
+        function setupScrollEffects() {
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('glass-nav', 'py-4');
+                    navbar.classList.remove('py-5');
+                } else {
+                    navbar.classList.remove('glass-nav', 'py-4');
+                    navbar.classList.add('py-5');
+                }
+            });
+        }
+
+        function renderBase() {
+            DATA.personal.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.className = "px-4 py-2 bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs font-semibold rounded-lg shadow-sm";
+                span.innerText = tag;
+                document.getElementById('hero-tags').appendChild(span);
+            });
+
+            DATA.personal.about.forEach(text => {
+                document.getElementById('about-content').innerHTML += `
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 mt-2 w-2.5 h-2.5 rounded-full bg-blue-600"></div>
+                        <p class="ml-6 text-slate-700 leading-relaxed md:text-lg">${text}</p>
+                    </div>`;
+            });
+
+            DATA.skills.forEach(skill => {
+                document.getElementById('skills-grid').innerHTML += `
+                    <div class="bg-white p-8 rounded-3xl border border-slate-100 shadow-sm hover:shadow-xl transition-all group">
+                        <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-[#2B6BF3] transition-colors">
+                            <i data-lucide="${skill.icon}" class="w-6 h-6 text-[#2B6BF3] group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="font-bold text-lg mb-4 text-slate-900">${skill.category}</h3>
+                        <ul class="space-y-3">
+                            ${skill.items.map(item => `<li class="text-sm text-slate-500 flex items-center"><span class="w-1 h-1 bg-blue-400 rounded-full mr-3"></span>${item}</li>`).join('')}
+                        </ul>
+                    </div>`;
+            });
+
+            DATA.projects.forEach(project => {
+                const card = document.createElement('div');
+                card.className = "group bg-white rounded-[2rem] border border-slate-100 overflow-hidden shadow-sm hover:shadow-2xl hover:-translate-y-2 transition-all cursor-pointer flex flex-col";
+                card.onclick = () => openModal(project);
+                card.innerHTML = `
+                    <div class="h-56 overflow-hidden relative">
+                        <img src="${project.image}" alt="${project.title}" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                    </div>
+                    <div class="p-8 flex flex-col flex-1">
+                        <h3 class="text-xl font-bold text-slate-900 mb-3 group-hover:text-[#2B6BF3] transition-colors">${project.title}</h3>
+                        <p class="text-sm text-slate-500 line-clamp-2 mb-6 leading-relaxed">${project.summary}</p>
+                        <div class="mt-auto pt-6 border-t border-slate-50 text-sm font-bold text-[#2B6BF3] flex items-center">
+                            Case Study <i data-lucide="arrow-right" class="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform"></i>
+                        </div>
+                    </div>`;
+                document.getElementById('projects-grid').appendChild(card);
+            });
+
+            DATA.experiences.forEach((exp, idx) => {
+                document.getElementById('experience-list').innerHTML += `
+                    <div class="relative flex items-start md:justify-center">
+                        <div class="absolute left-0 md:left-1/2 md:-ml-2 w-4 h-4 rounded-full bg-white border-4 border-[#2B6BF3] shadow-sm mt-2 z-10"></div>
+                        <div class="w-full ml-10 md:ml-0 md:w-[45%] bg-white p-8 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-lg transition-shadow ${idx % 2 === 0 ? 'md:mr-auto' : 'md:ml-auto'}">
+                            <span class="text-[10px] font-bold text-[#2B6BF3] uppercase tracking-widest mb-3 block">${exp.date}</span>
+                            <h3 class="font-bold text-lg text-slate-900 mb-1">${exp.company}</h3>
+                            <div class="text-sm font-medium text-slate-400 mb-6">${exp.role}</div>
+                            <ul class="space-y-3">
+                                ${exp.desc.map(d => `<li class="text-sm text-slate-600 flex items-start leading-relaxed"><span class="text-[#2B6BF3]/30 mr-3 mt-1.5 w-1.5 h-1.5 rounded-full bg-[#2B6BF3] flex-shrink-0"></span>${d}</li>`).join('')}
+                            </ul>
+                        </div>
+                    </div>`;
+            });
+
+            document.getElementById('contact-info').innerHTML = `
+                <a href="mailto:${DATA.personal.email}" class="flex items-center px-8 py-5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl backdrop-blur-sm transition-all text-blue-400 group">
+                    <i data-lucide="mail" class="w-5 h-5 mr-4 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-medium tracking-wide">${DATA.personal.email}</span>
+                </a>
+                <a href="tel:${DATA.personal.phone}" class="flex items-center px-8 py-5 bg-white/5 hover:bg-white/10 border border-white/10 rounded-2xl backdrop-blur-sm transition-all text-blue-400 group">
+                    <i data-lucide="phone" class="w-5 h-5 mr-4 group-hover:scale-110 transition-transform"></i>
+                    <span class="font-medium tracking-wide">${DATA.personal.phone}</span>
+                </a>`;
+            
+            lucide.createIcons();
+        }
+
+        let currentSwiper = null;
+
+        function openModal(project) {
+            const modal = document.getElementById('modal-overlay');
+            const wrapper = document.getElementById('modal-slides-wrapper');
+            const introSlide = `
+                <div class="swiper-slide p-0">
+                    <div class="standard-card">
+                        <div class="flex-1 p-8 md:p-14 flex flex-col justify-center overflow-y-auto no-scrollbar">
+                            <div class="flex gap-2 mb-6">
+                                ${project.tags.map(tag => `<span class="px-3 py-1 bg-blue-50 text-blue-600 text-[10px] font-bold uppercase rounded-lg tracking-wider border border-blue-100">${tag}</span>`).join('')}
+                            </div>
+                            <h2 class="text-3xl md:text-5xl font-extrabold text-slate-900 mb-8 leading-tight">${project.title}</h2>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+                                <div class="space-y-6">
+                                    <div>
+                                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">项目背景</div>
+                                        <p class="text-slate-600 leading-relaxed text-sm md:text-base">${project.background}</p>
+                                    </div>
+                                    <div>
+                                        <div class="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-2">我的角色</div>
+                                        <p class="text-slate-600 leading-relaxed text-sm md:text-base">${project.role}</p>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-600/5 p-8 rounded-[2rem] border border-blue-100/50 flex flex-col justify-center">
+                                    <div class="text-[10px] font-bold text-blue-500 uppercase tracking-widest mb-3">商业价值</div>
+                                    <p class="text-blue-900 text-lg md:text-2xl font-bold leading-snug">${project.value}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`;
+
+            const resultSlides = project.placeholders.map((p, i) => `
+                <div class="swiper-slide p-0">
+                    <div class="standard-card">
+                        <div class="result-image-box flex-1">
+                             <div class="absolute top-8 left-8 z-10">
+                                <span class="px-4 py-2 bg-slate-900/90 backdrop-blur-md text-white text-[10px] font-bold uppercase rounded-full tracking-widest shadow-xl border border-white/10">成果展示 0${i+1}</span>
+                             </div>
+                             <img 
+                                src="${p.imageUrl || 'https://placehold.co/1200x800/e2e8f0/64748b?text=Project+Result+0' + (i+1)}" 
+                                alt="${p.title}" 
+                                class="w-full h-full object-cover"
+                                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                             >
+                             <div class="hidden absolute inset-0 flex-col items-center justify-center opacity-30 select-none">
+                                <i data-lucide="${p.icon || 'image'}" class="w-16 h-16 text-slate-400 mx-auto mb-4"></i>
+                                <div class="text-lg font-bold text-slate-400 uppercase">${p.title}</div>
+                             </div>
+                        </div>
+                        <div class="p-8 md:p-12 bg-white border-t border-slate-100">
+                             <h3 class="text-xl font-bold text-slate-800 mb-2">${p.title}</h3>
+                             <p class="text-sm text-slate-500 leading-relaxed">${p.desc}</p>
+                        </div>
+                    </div>
+                </div>`).join('');
+
+            wrapper.innerHTML = introSlide + resultSlides;
+            modal.style.setProperty('display', 'flex', 'important');
+            document.body.style.overflow = 'hidden';
+            
+            if(currentSwiper) currentSwiper.destroy();
+            currentSwiper = new Swiper('.swiper-container', {
+                slidesPerView: 1,
+                spaceBetween: 40, 
+                centeredSlides: true,
+                grabCursor: true,
+                speed: 1000,
+                pagination: { el: '.swiper-pagination', clickable: true },
+                mousewheel: true,
+                keyboard: true,
+            });
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('modal-overlay');
+            modal.style.setProperty('display', 'none', 'important');
+            document.body.style.overflow = 'unset';
+        }
+
+        document.getElementById('modal-overlay').onclick = (e) => {
+            if(e.target.id === 'modal-overlay') closeModal();
+        };
+
+        function scrollToId(id) {
+            const el = document.getElementById(id);
+            if(el) el.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setupAnimations() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add('active');
+                });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        }
+    </script>
+</body>
+</html>
